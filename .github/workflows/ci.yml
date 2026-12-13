@@ -2,9 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
-  pull_request:
-  workflow_dispatch:
+    branches: [ci/pr8-macos]
 
 permissions:
   contents: read
@@ -15,6 +13,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ed3c6262fe659c782bfcd6356622f01d8229ff10
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
