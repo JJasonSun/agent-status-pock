@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ed3c6262fe659c782bfcd6356622f01d8229ff10
+          ref: 34f103a94c6dca511ee692bf0f2c40a006d574db
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -25,6 +25,12 @@ jobs:
           done
       - name: Run test suite
         run: make test
+      - name: Save offscreen widget renders
+        uses: actions/upload-artifact@v4
+        with:
+          name: widget-renders
+          path: widget/dist/render-stack-*.png
+          if-no-files-found: error
       - name: Build release bundle
         run: ./scripts/make-release.sh
       - name: Inspect release bundle
@@ -39,6 +45,10 @@ jobs:
           test -x "$bundle/bin/agentbridge-hook"
           test -f "$bundle/scripts/merge_agent_hooks.py"
           test -d "$bundle/AgentTouchBar.pock"
+          test -d "$bundle/AgentStack.pock"
+          test -f "$bundle/scripts/t3_stack.py"
+          test -f "$bundle/scripts/connect-t3.sh"
+          test -f "$bundle/scripts/t3-cli.sh"
           for script in "$bundle/install.sh" "$bundle/uninstall.sh" "$bundle/scripts/install-release.sh"; do
             bash -n "$script"
           done
